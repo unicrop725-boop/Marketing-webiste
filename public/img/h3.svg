@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 760" preserveAspectRatio="xMidYMid slice">
+<defs>
+<filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .16 0"/></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfcac2"/><stop offset="1" stop-color="#8f877a"/></linearGradient>
+<filter id="b"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="500" height="760" fill="url(#bg)"/>
+<g filter="url(#b)"><rect x="300" y="60" width="140" height="220" fill="#7fa3b8" opacity=".6"/><ellipse cx="90" cy="250" rx="60" ry="120" fill="#6b4a3a" opacity=".5"/></g>
+<rect x="260" y="40" width="110" height="260" fill="#e8e8e6" opacity=".8"/>
+<path d="M420 120c30-10 60 20 60 80v200h-70z" fill="#f4f4f4"/>
+<ellipse cx="190" cy="330" rx="62" ry="78" fill="#d9ae92"/>
+<path d="M120 330c-10-90 70-120 130-96 40 16 52 60 40 110-16-40-40-60-80-58s-70 18-90 44z" fill="#14100e"/>
+<path d="M60 760c10-200 70-320 150-320s150 100 170 320z" fill="#23232a"/>
+<g transform="rotate(-14 130 560)"><rect x="40" y="480" width="250" height="200" fill="#f7f7f7"/><rect x="62" y="520" width="14" height="60" fill="#6fa8d6"/><rect x="84" y="540" width="14" height="40" fill="#8bb9df"/><rect x="106" y="500" width="14" height="80" fill="#6fa8d6"/><rect x="128" y="530" width="14" height="50" fill="#9cc4e4"/><rect x="62" y="600" width="170" height="8" fill="#d0d0d0"/><rect x="62" y="620" width="120" height="8" fill="#d8d8d8"/></g>
+<rect x="260" y="640" width="240" height="120" fill="#e9e9e9" transform="rotate(-6 380 700)"/>
+<rect width="500" height="760" filter="url(#g)"/>
+</svg>
