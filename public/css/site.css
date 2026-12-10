@@ -8,6 +8,7 @@
   --ink:#111; --muted:#8d8d8d; --line:#e7e7e7; --soft:#f4f4f4;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --pad:36px;
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-io:cubic-bezier(.76,0,.24,1);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -19,7 +20,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .wrap{max-width:none;margin:0 auto;padding:0 var(--pad)}
 
 /* ── Reveal on scroll ── */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease-out),transform 1.15s var(--ease-out)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
@@ -1100,3 +1101,105 @@ h1,h2,h3{overflow-wrap:break-word}
   .ar-body blockquote{padding:20px 20px 20px 24px}
   .ar-body pre{padding:16px;border-radius:12px}
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   Motion & polish
+   Everything that starts "hidden" is gated behind  html.js  and
+   (prefers-reduced-motion:no-preference), so no-JS and reduced-motion
+   visitors always see the finished page.
+═══════════════════════════════════════════════════════════════ */
+
+/* ── Photo scrims: keep overlaid titles readable on any photograph ── */
+.pcard::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,24,0) 26%,rgba(8,10,24,.5) 62%,rgba(8,10,24,.8) 100%)}
+.pcard .go{position:absolute;z-index:3;right:18px;top:18px;width:46px;height:46px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;opacity:0;transform:translate(-8px,8px) scale(.9);transition:opacity .35s var(--ease-out),transform .5s var(--ease-out)}
+.pcard .go .ic-svg{width:20px;height:20px}
+.pcard:hover .go,.pcard:focus-visible .go{opacity:1;transform:none}
+.pcard:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+/* ── Icons ── */
+.hero-card .arr{width:15px;height:15px}
+.btn-nav .ic-svg{width:17px;height:17px}
+.btn-cta .ic-svg{width:17px;height:17px;transition:transform .4s var(--ease-out)}
+.btn-cta:hover .ic-svg{transform:translateX(4px)}
+.acc-row .si,.svc-ic,.card-ic{display:inline-grid;place-items:center;background:#eef2ff;color:var(--accent);transition:background .35s,color .35s,transform .5s var(--ease-out)}
+.acc-row .si{width:40px;height:40px;border-radius:12px;margin-right:14px;vertical-align:middle;position:relative;top:-2px}
+.acc-row .si .ic-svg{width:21px;height:21px}
+.acc-row:hover .si,.acc-row.open .si{background:var(--accent);color:#fff;transform:rotate(-8deg) scale(1.06)}
+.svc-ic{width:48px;height:48px;border-radius:14px;margin-bottom:18px}
+.svc-ic .ic-svg{width:24px;height:24px}
+.svc-card:hover .svc-ic{background:var(--accent);color:#fff;transform:rotate(-8deg) scale(1.06)}
+.svc-card .go .ic-svg{width:17px;height:17px;transition:transform .4s var(--ease-out)}
+.svc-card:hover .go .ic-svg{transform:translateX(5px)}
+.card{position:relative}
+.card-ic{position:absolute;top:24px;right:24px;width:46px;height:46px;border-radius:14px}
+.card-ic .ic-svg{width:23px;height:23px}
+.card:hover .card-ic{background:var(--accent);color:#fff;transform:rotate(-8deg) scale(1.06)}
+.sv-card .n{display:flex;align-items:center;gap:10px}
+.sv-card .n .ic-svg{width:22px;height:22px;color:var(--accent)}
+.f-follow a{display:inline-flex;align-items:center;gap:9px}
+.f-follow ul{align-items:flex-end}
+.f-follow .ic-svg{width:17px;height:17px;opacity:.7;transition:transform .4s var(--ease-out),opacity .25s}
+.f-follow a:hover .ic-svg{transform:translateY(-2px) scale(1.12);opacity:1}
+@media (max-width:900px){.f-follow ul{align-items:flex-start}}
+
+/* ── Links & buttons ── */
+.nav-item>a,.nav-link{position:relative}
+.nav-item>a::after,.nav-link::after{content:'';position:absolute;left:17px;right:17px;bottom:7px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .55s var(--ease-out)}
+.nav-item>a:hover::after,.nav-link:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-item.has-sub>a::after{right:34px}
+.foot-big a{display:inline-block;transition:color .25s,transform .5s var(--ease-out)}
+.foot-big a:hover{transform:translateX(6px)}
+.btn-dark,.btn-cta,.btn-nav,.btn-blue{position:relative;overflow:hidden;isolation:isolate}
+.btn-dark::before,.btn-cta::before,.btn-nav::before,.btn-blue::before{content:'';position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:var(--accent);transform:translateY(102%);transition:transform .6s var(--ease-out)}
+.btn-blue::before{background:#0b0b0b}
+@media (hover:hover){
+  .btn-dark:hover::before,.btn-cta:hover::before,.btn-nav:hover::before,.btn-blue:hover::before{transform:none}
+  .btn-dark:hover,.btn-cta:hover,.btn-nav:hover{color:#fff!important;opacity:1}
+  .btn-blue:hover{background:var(--accent)}
+}
+.btn-dark:active,.btn-cta:active,.btn-nav:active,.btn-blue:active{transform:scale(.97)}
+.card,.sv-card,.st-val,.hp-card,.plan,.post-card{transition:opacity .9s var(--ease-out),transform .9s var(--ease-out),box-shadow .6s var(--ease-out),border-color .3s}
+.plan:hover{transform:translateY(-6px);box-shadow:0 26px 54px rgba(20,40,160,.10)}
+.tcard{transition:transform .6s var(--ease-out)}
+@media (hover:hover){.tcard:hover{transform:translateY(-6px)}}
+
+@media (prefers-reduced-motion:no-preference){
+
+  /* ── Images: slow settle + wipe-in ── */
+  .js .reveal img:not(.float):not(.logo-img){scale:1.14;transition:scale 1.9s var(--ease-out),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.in img:not(.float):not(.logo-img){scale:1}
+  /* the wipe is applied to the picture itself (never to the observed card, or the scroll observer would see an empty box) */
+  .js .pcard.reveal>img,.js .pj-card.reveal .ph img,.js .st-member.reveal .ph img,.js .sv-gallery figure.reveal img,.js .st-cover.reveal img,.js .post-card.reveal .im img,.js .svc-card.reveal>img,.js .talk.reveal .talk-img img,.js .bx-lead.reveal>img{
+    clip-path:inset(0 0 100% 0);transition:scale 1.9s var(--ease-out),transform .8s cubic-bezier(.2,.7,.2,1),clip-path 1.35s var(--ease-io)}
+  .js .pcard.reveal.in>img,.js .pj-card.reveal.in .ph img,.js .st-member.reveal.in .ph img,.js .sv-gallery figure.reveal.in img,.js .st-cover.reveal.in img,.js .post-card.reveal.in .im img,.js .svc-card.reveal.in>img,.js .talk.reveal.in .talk-img img,.js .bx-lead.reveal.in>img{clip-path:inset(0 0 0 0)}
+
+  /* ── Headlines: words rise out of a mask ── */
+  .reveal.split{opacity:1;transform:none}
+  .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.18em 0 .22em;margin:-.18em 0 -.22em}
+  .split .w>.wi{display:inline-block;transform:translateY(112%) rotate(3deg);transform-origin:0 100%;transition:transform 1.2s var(--ease-out);transition-delay:calc(var(--i,0)*1ms)}
+  .split.in .w>.wi,.reveal.in .split .w>.wi{transform:none}
+
+  /* ── Hero intro ── */
+  .js .hero-cards{transform:translateY(102%);transition:transform 1.3s var(--ease-out) .25s}
+  .js.is-ready .hero-cards{transform:none}
+  .js .hero-card{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform 1.1s var(--ease-out)}
+  .js.is-ready .hero-card{opacity:1;transform:none}
+  .js.is-ready .hero-card:nth-child(1){transition-delay:.75s}.js.is-ready .hero-card:nth-child(2){transition-delay:.88s}.js.is-ready .hero-card:nth-child(3){transition-delay:1.01s}
+  .js .avatar-stack img{opacity:0;transform:scale(.3) translateX(-10px);transition:opacity .6s ease,transform .8s var(--ease-out)}
+  .js.is-ready .avatar-stack img{opacity:1;transform:none}
+  .js.is-ready .avatar-stack img:nth-child(1){transition-delay:.55s}.js.is-ready .avatar-stack img:nth-child(2){transition-delay:.63s}.js.is-ready .avatar-stack img:nth-child(3){transition-delay:.71s}.js.is-ready .avatar-stack img:nth-child(4){transition-delay:.79s}.js.is-ready .avatar-stack img:nth-child(5){transition-delay:.87s}
+  .js .hero-art{opacity:0;transition:opacity 1.4s ease .1s}
+  .js.is-ready .hero-art{opacity:1}
+  .js .pagehead-bg{opacity:0;transition:opacity 1.2s ease}
+  .js.is-ready .pagehead-bg{opacity:1}
+
+  /* ── Cursor-free micro motion ── */
+  .eyebrow i{animation:pulseDot 2.4s ease-in-out infinite}
+  @keyframes pulseDot{0%,100%{box-shadow:0 0 0 2px rgba(47,194,122,.18)}50%{box-shadow:0 0 0 6px rgba(47,194,122,0)}}
+  .chip{transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out),border-color .3s}
+  .chip:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(20,40,160,.10);border-color:#cdd6ff}
+}
+
+/* page-transition bars: a clean, slightly longer wipe */
+.gsap-transition li{will-change:transform}
+

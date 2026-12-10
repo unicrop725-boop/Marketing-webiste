@@ -70,7 +70,7 @@
         @foreach($heroCards as $c)
             <a class="hero-card" href="{{ href($c->url) }}">
                 <div class="hc-top"><span>{{ $c->label }}</span>
-                    <svg class="arr" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8L8 2M3 2h5v5"/></svg>
+                    <x-icon name="arrow-up-right" class="arr" />
                 </div>
                 <div class="hc-body">
                     <h3>{{ headline($c->title) }}</h3>
@@ -143,14 +143,14 @@
             <span class="eyebrow reveal"><i></i>{{ cms('home.cta.eyebrow') }}</span>
             <h2 class="reveal">{{ headline(cms('home.cta.title')) }}</h2>
             <a class="btn-cta reveal" href="{{ href(cms('home.cta.url')) }}">{{ cms('home.cta.button') }}
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                <x-icon name="arrow-right" />
             </a>
         </div>
         <div class="cta-r reveal">
             <p>{{ cms('home.cta.text') }}</p>
             <div class="chips">
                 @foreach(lines(cms('home.cta.chips')) as $chip)
-                    <span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.2"/><path d="M5.3 8.2l1.8 1.8 3.4-3.6"/></svg>{{ $chip }}</span>
+                    <span class="chip"><x-icon name="circle-check" stroke="1.8" />{{ $chip }}</span>
                 @endforeach
             </div>
         </div>
@@ -162,7 +162,7 @@
             <div class="acc-row {{ $i === 0 ? 'open' : '' }}">
                 <div class="n">({{ $i + 1 }})</div>
                 <div class="ttl">
-                    <h3>{{ $s->title }}</h3>
+                    <h3><span class="si" aria-hidden="true"><x-icon :name="service_icon($s->slug, $i)" stroke="1.7" /></span>{{ $s->title }}</h3>
                     <p class="d-open">{{ $s->summary }}</p>
                 </div>
                 <div class="right">
@@ -184,6 +184,7 @@
         @foreach($projects as $p)
             <a class="pcard reveal" href="{{ route('project', $p->slug) }}">
                 <img src="{{ img($p->image) }}" alt="{{ $p->title }}" loading="lazy">
+                <span class="go" aria-hidden="true"><x-icon name="arrow-up-right" /></span>
                 <div class="meta">
                     <h3>{{ $p->title }}</h3>
                     <div class="ptags">@foreach($p->tag_list as $t)<span>{{ $t }}</span>@endforeach</div>

@@ -41,7 +41,7 @@
     <div class="sv-grid">
         @foreach($others as $o)
             <a class="sv-card" href="{{ route('service', $o->slug) }}">
-                <span class="n">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                <span class="n"><x-icon :name="service_icon($o->slug, $loop->index)" stroke="1.7" />{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                 <h3>{{ $o->title }}</h3>
                 <p>{{ \Illuminate\Support\Str::limit($o->summary, 110) }}</p>
                 <span class="go"><x-icon name="arrow-up-right" /></span>

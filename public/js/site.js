@@ -169,22 +169,91 @@
     });
   }
 
+  var html = document.documentElement;
+  var calmMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Headlines: each word rises out of its own mask (CSS does the motion; --i is the stagger) */
+  function splitWords(el) {
+    var count = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          c.nodeValue.split(/(\s+)/).forEach(function (t) {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('wd-mask'), i = document.createElement('wd-in');   /* neutral elements: page CSS that targets span/i cannot touch them */
+            w.className = 'w'; i.className = 'wi'; i.textContent = t; w.appendChild(i); frag.appendChild(w); count++;
+          });
+          c.parentNode.replaceChild(frag, c);
+        } else if (c.nodeType === 1 && c.tagName !== 'BR') { walk(c); }
+      });
+    })(el);
+    var step = Math.min(70, 900 / Math.max(count, 1));
+    $$('.w > .wi', el).forEach(function (sp, n) { sp.style.setProperty('--i', Math.round(n * step)); });
+    el.classList.add('split');
+  }
+  if (!calmMotion) {
+    try {
+      $$('.hero h1, .pagehead h1, .pd-head h1, .cta h2, .trust-l h2, .dark-cta h2, .block-title, .statement .big, .statement .small, .st-about-h h2')
+        .forEach(function (el) {
+          if (el.querySelector('.w')) return;
+          if (!el.closest('.reveal')) el.classList.add('reveal');   /* nothing else would ever trigger it */
+          splitWords(el);
+        });
+    } catch (err) { /* headlines simply appear without the mask effect */ }
+  }
+
+  /* Numbers count up the first time they scroll into view ("56M+", "10+", "98%", "1,200") */
+  function countUp(el) {
+    var m = /^([^\d]*)(\d[\d,]*\.?\d*)(.*)$/.exec(el.textContent.trim());
+    if (!m) return;
+    var target = parseFloat(m[2].replace(/,/g, ''));
+    if (!isFinite(target) || target === 0) return;
+    var dec = (m[2].split('.')[1] || '').length, comma = m[2].indexOf(',') > -1, t0 = 0, dur = 1700;
+    var fmt = function (v) {
+      var out = v.toFixed(dec);
+      return comma ? out.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : out;
+    };
+    el.textContent = m[1] + fmt(0) + m[3];
+    var seen = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      seen.disconnect();
+      var tick = function (now) {
+        if (!t0) t0 = now;
+        var p = Math.min(1, (now - t0) / dur), e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+        el.textContent = m[1] + fmt(target * e) + m[3];
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: .6 });
+    seen.observe(el);
+  }
+  if (!calmMotion && 'IntersectionObserver' in window) {
+    $$('.stat-row strong, .tcard .big, [data-count]').forEach(function (el) { try { countUp(el); } catch (err) {} });
+  }
+
   /* Reveal on scroll */
   var els = $$('.reveal');
+  /* after a page transition, wait for the bars to lift before revealing */
+  var revealWait = html.classList.contains('pt-cover') ? 700 : 0;
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        if (!en.isIntersecting) return;
+        var t = en.target;
+        t.classList.add('in'); io.unobserve(t);
+        /* the stagger delay is only for the entrance: don't let it slow down later hover effects */
+        setTimeout(function () { t.style.transitionDelay = ''; }, 2200);
       });
     }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
-    /* after a page transition, wait for the bars to lift before revealing */
-    var revealWait = document.documentElement.classList.contains('pt-cover') ? 700 : 0;
     setTimeout(function () {
-      els.forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 60 + 'ms'; io.observe(el); });
+      els.forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
     }, revealWait);
   } else {
     els.forEach(function (el) { el.classList.add('in'); });
   }
+  setTimeout(function () { html.classList.add('is-ready'); }, revealWait + 60);
 
   /* Hero parallax (GSAP ScrollTrigger) – layers move at different speeds */
   if (!(window.gsap && window.ScrollTrigger)) {
@@ -232,12 +301,18 @@
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var ready = !!(window.gsap && bars.length) && !reduce;
 
+    var main = $('main');
+
+    /* leaving: the page drifts up and dims while three bars rise over it */
     function startPageTransition(done) {
-      gsap.timeline({ onComplete: done }).to(bars, { duration: 0.5, scaleY: 1, transformOrigin: 'bottom left', stagger: 0.2 });
+      var tl = gsap.timeline({ onComplete: done });
+      tl.to(bars, { duration: 0.75, scaleY: 1, transformOrigin: 'bottom left', ease: 'expo.inOut', stagger: 0.1 }, 0);
+      if (main) tl.to(main, { duration: 0.9, y: -60, opacity: 0.55, ease: 'power2.in' }, 0);
     }
+    /* arriving: the bars keep travelling upward and leave through the top, so the motion reads as one continuous wipe */
     function completePageTransition() {
       gsap.timeline({ onComplete: function () { html.classList.remove('pt-cover'); } })
-        .to(bars, { duration: 0.5, scaleY: 0, transformOrigin: 'bottom left', stagger: 0.1, delay: 0.25 });
+        .to(bars, { duration: 0.9, scaleY: 0, transformOrigin: 'top left', ease: 'expo.inOut', stagger: 0.08, delay: 0.1 });
     }
     function clear() { try { sessionStorage.removeItem('pt'); } catch (e) {} }
 
@@ -250,14 +325,14 @@
 
     /* coming back with the browser's back/forward cache: never stay covered */
     window.addEventListener('pageshow', function (e) {
-      if (e.persisted) { gsap.set(bars, { scaleY: 0 }); html.classList.remove('pt-cover'); clear(); }
+      if (e.persisted) { gsap.set(bars, { scaleY: 0 }); if (main) gsap.set(main, { clearProps: 'all' }); html.classList.remove('pt-cover'); clear(); }
     });
 
     /* leaving: intercept normal internal links */
     document.addEventListener('click', function (e) {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var a = e.target.closest && e.target.closest('a[href]');
-      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download') || a.hasAttribute('data-no-transition')) return;
       var url;
       try { url = new URL(a.href, location.href); } catch (err) { return; }
       if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
@@ -266,7 +341,9 @@
       e.preventDefault();
       if (panel) { panel.classList.remove('open'); }
       try { sessionStorage.setItem('pt', '1'); } catch (err) {}
-      startPageTransition(function () { location.href = url.href; });
+      var go = function () { location.href = url.href; };
+      startPageTransition(go);
+      setTimeout(go, 2000);   /* safety net if the animation is ever throttled */
     });
   })();
 

@@ -29,9 +29,9 @@ class DatabaseSeeder extends Seeder
         // ── Hero cards
         if (! HeroCard::count()) {
             foreach ([
-                ['Marketing Insights', "Stay Ahead of\nDigital Trends", '/blog', '/img/t1.svg'],
-                ['About Us', "Meet the Team\nBehind Your Growth", '/studio', '/img/t2.svg'],
-                ['Our Services', "Performance &\nBranding", '/services', '/img/t3.svg'],
+                ['Marketing Insights', "Stay Ahead of\nDigital Trends", '/blog', '/img/photos/card-insights.jpg'],
+                ['About Us', "Meet the Team\nBehind Your Growth", '/studio', '/img/photos/card-about.jpg'],
+                ['Our Services', "Performance &\nBranding", '/services', '/img/photos/card-services.jpg'],
             ] as $i => [$label, $title, $url, $image]) {
                 HeroCard::create(compact('label', 'title', 'url', 'image') + ['sort' => $i]);
             }
@@ -48,23 +48,23 @@ class DatabaseSeeder extends Seeder
         if (! Highlight::count()) {
             Highlight::create(['type' => 'avatars', 'value' => '56M+', 'label' => 'Global Collaborations', 'sort' => 0]);
             Highlight::create(['type' => 'stat', 'value' => '10+', 'label' => 'Industry Awards', 'badge' => "BEST\nGROWTH\nPARTNER\n2026", 'text' => 'Helping businesses grow through creative strategy and proven performance.', 'sort' => 1]);
-            Highlight::create(['type' => 'image', 'image' => '/img/h3.svg', 'sort' => 2]);
+            Highlight::create(['type' => 'image', 'image' => '/img/photos/trust-team.jpg', 'sort' => 2]);
         }
 
         // ── Services
         if (! Service::count()) {
             $services = [
-                ['Brand Direction', 'Build a strong foundation with clear positioning, messaging, and visual identity that helps your brand stand out and stay memorable.', ['s1', 's2', 's3']],
-                ['Performance Marketing', 'Launch data-driven campaigns that attract qualified audiences, increase conversions, and maximize your marketing ROI.', ['s4', 's5', 's6']],
-                ['Creative Content', 'Create engaging visuals and compelling content that capture attention, strengthen your brand, and inspire action.', ['s2', 's3', 's1']],
-                ['Analytics & Optimization', 'Measure campaign performance, uncover actionable insights, and continuously optimize every marketing effort for better results.', ['s6', 's4', 's5']],
+                ['Brand Direction', 'Build a strong foundation with clear positioning, messaging, and visual identity that helps your brand stand out and stay memorable.', 'brand'],
+                ['Performance Marketing', 'Launch data-driven campaigns that attract qualified audiences, increase conversions, and maximize your marketing ROI.', 'perf'],
+                ['Creative Content', 'Create engaging visuals and compelling content that capture attention, strengthen your brand, and inspire action.', 'creative'],
+                ['Analytics & Optimization', 'Measure campaign performance, uncover actionable insights, and continuously optimize every marketing effort for better results.', 'analytics'],
             ];
-            foreach ($services as $i => [$title, $summary, $imgs]) {
+            foreach ($services as $i => [$title, $summary, $set]) {
                 Service::create([
                     'title' => $title,
                     'slug' => \Illuminate\Support\Str::slug($title),
                     'summary' => $summary,
-                    'image' => "/img/{$imgs[0]}.svg", 'image_2' => "/img/{$imgs[1]}.svg", 'image_3' => "/img/{$imgs[2]}.svg",
+                    'image' => "/img/photos/svc-{$set}-1.jpg", 'image_2' => "/img/photos/svc-{$set}-2.jpg", 'image_3' => "/img/photos/svc-{$set}-3.jpg",
                     'body' => "<h2>What you get</h2><p>{$summary}</p><ul><li>Dedicated strategist and specialist team</li><li>Clear goals, timelines and reporting</li><li>Transparent pricing with no lock-in</li></ul><h2>How it works</h2><p>We start with a discovery workshop, agree on measurable goals, then plan, produce and optimise in short cycles so you see results quickly.</p>",
                     'sort' => $i,
                 ]);
@@ -74,14 +74,14 @@ class DatabaseSeeder extends Seeder
         // ── Projects
         if (! Project::count()) {
             foreach ([
-                ['Wild Morph', '3D & Motion Design, Art Direction', 'p1'],
-                ['Flux', 'Web Design & Development, Brand Design', 'p2'],
-                ['Chiptato', 'Product, Brand Design', 'p3'],
-                ['Liquid Flo', '3D & Motion Design, Art Direction', 'p4'],
+                ['Wild Morph', '3D & Motion Design, Art Direction', 'wild-morph'],
+                ['Flux', 'Web Design & Development, Brand Design', 'flux'],
+                ['Chiptato', 'Product, Brand Design', 'chiptato'],
+                ['Liquid Flo', '3D & Motion Design, Art Direction', 'liquid-flo'],
             ] as $i => [$title, $tags, $img]) {
                 Project::create([
                     'title' => $title, 'slug' => \Illuminate\Support\Str::slug($title), 'tags' => $tags,
-                    'client' => $title, 'year' => '2026', 'image' => "/img/{$img}.svg",
+                    'client' => $title, 'year' => '2026', 'image' => "/img/photos/project-{$img}.jpg",
                     'summary' => "A {$tags} project created with the {$title} team.",
                     'body' => '<h2>The brief</h2><p>A short overview of the challenge, the audience and the goals for this project.</p><h2>The solution</h2><p>Describe the strategy, creative direction and results delivered. Edit this text from Admin → Projects.</p>',
                     'sort' => $i,
@@ -92,16 +92,16 @@ class DatabaseSeeder extends Seeder
         // ── Team
         if (! TeamMember::count()) {
             foreach ([
-                ['Amara Okafor', 'Founder & Strategy Lead', 'a1'],
-                ['Daniel Reyes', 'Creative Director', 'a2'],
-                ['Sofia Lindqvist', 'Head of Performance', 'a3'],
-                ['Kofi Mensah', 'Data & Analytics Lead', 'a4'],
-                ['Mia Chen', 'Content Lead', 'a5'],
-                ['Jonas Weber', 'Senior Designer', 'a6'],
-                ['Priya Nair', 'Account Director', 'a7'],
-                ['Luca Romano', 'Motion Designer', 'a8'],
+                ['Amara Okafor', 'Founder & Strategy Lead', 'amara'],
+                ['Daniel Reyes', 'Creative Director', 'daniel'],
+                ['Sofia Lindqvist', 'Head of Performance', 'sofia'],
+                ['Kofi Mensah', 'Data & Analytics Lead', 'kofi'],
+                ['Mia Chen', 'Content Lead', 'mia'],
+                ['Jonas Weber', 'Senior Designer', 'jonas'],
+                ['Priya Nair', 'Account Director', 'priya'],
+                ['Luca Romano', 'Motion Designer', 'luca'],
             ] as $i => [$name, $role, $img]) {
-                TeamMember::create(['name' => $name, 'role' => $role, 'photo' => "/img/{$img}.svg", 'bio' => 'Passionate about helping brands grow through creativity and data.', 'sort' => $i]);
+                TeamMember::create(['name' => $name, 'role' => $role, 'photo' => "/img/photos/team-{$img}.jpg", 'bio' => 'Passionate about helping brands grow through creativity and data.', 'sort' => $i]);
             }
         }
 
@@ -115,14 +115,14 @@ class DatabaseSeeder extends Seeder
         // ── Posts
         if (! Post::count()) {
             foreach ([
-                ['Why strategy beats aesthetics in modern branding', 'Branding', 'b1'],
-                ['A practical guide to performance marketing in 2026', 'Performance', 'b2'],
-                ['How to measure creative: metrics that actually matter', 'Analytics', 'b3'],
+                ['Why strategy beats aesthetics in modern branding', 'Branding', 'blog-1'],
+                ['A practical guide to performance marketing in 2026', 'Performance', 'blog-2'],
+                ['How to measure creative: metrics that actually matter', 'Analytics', 'blog-3'],
             ] as $i => [$title, $cat, $img]) {
                 Post::create([
                     'title' => $title, 'slug' => \Illuminate\Support\Str::slug($title), 'category' => $cat,
                     'excerpt' => 'Why the strongest brands start with a clear plan, and how to turn that plan into campaigns that grow the business.',
-                    'image' => "/img/{$img}.svg", 'author' => 'Móvana Team', 'published_at' => now()->subDays($i * 9),
+                    'image' => "/img/photos/{$img}.jpg", 'author' => 'Móvana Team', 'published_at' => now()->subDays($i * 9),
                     'body' => '<p>This is sample article content. Replace it with your own from the admin panel.</p><h2>Key takeaways</h2><ul><li>Start with the business goal</li><li>Measure what matters</li><li>Iterate quickly</li></ul><p>Performance-driven marketing starts with strategy and ends with measurable growth.</p>',
                 ]);
             }

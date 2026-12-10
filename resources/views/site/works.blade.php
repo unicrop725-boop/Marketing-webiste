@@ -5,9 +5,10 @@
 <section class="wrap block">
     <h2 class="block-title reveal">How we work</h2>
     <p class="lead reveal" style="margin-bottom:40px">Four steps from first call to measurable growth.</p>
+    @php $stepIcons = ['compass', 'pencil', 'rocket', 'chart-line', 'sparkles', 'users']; @endphp
     <div class="cols cols-4">
         @foreach(lines(cms('works.steps'), 2) as $i => [$t, $d])
-            <div class="card reveal"><span class="num">0{{ $i + 1 }}</span><h3>{{ $t }}</h3><p>{{ $d }}</p></div>
+            <div class="card reveal"><span class="card-ic" aria-hidden="true"><x-icon :name="$stepIcons[$i % count($stepIcons)]" stroke="1.7" /></span><span class="num">0{{ $i + 1 }}</span><h3>{{ $t }}</h3><p>{{ $d }}</p></div>
         @endforeach
     </div>
 </section>
@@ -28,6 +29,7 @@
         @foreach($projects as $p)
             <a class="pcard reveal" href="{{ route('project', $p->slug) }}">
                 <img src="{{ img($p->image) }}" alt="{{ $p->title }}" loading="lazy">
+                <span class="go" aria-hidden="true"><x-icon name="arrow-up-right" /></span>
                 <div class="meta"><h3>{{ $p->title }}</h3><div class="ptags">@foreach($p->tag_list as $t)<span>{{ $t }}</span>@endforeach</div></div>
             </a>
         @endforeach

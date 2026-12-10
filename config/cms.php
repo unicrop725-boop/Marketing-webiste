@@ -179,7 +179,7 @@ return [
                 'Header' => [
                     'studio.title'    => ['textarea', 'Title', "The team behind\nyour growth"],
                     'studio.subtitle' => ['textarea', 'Intro', 'Strategists, designers, writers and analysts working as one team.'],
-                    'studio.image'    => ['image', 'Wide studio image (optional)', ''],
+                    'studio.image'    => ['image', 'Wide studio image (optional)', '/img/photos/studio-cover.jpg'],
                 ],
                 'About' => [
                     'studio.about_title' => ['textarea', 'About heading', 'We are a strategic partner, not just another agency.'],
@@ -263,7 +263,7 @@ return [
                 'Form card' => [
                     'contact_page.form_title'   => ['text', 'Form heading', 'Send us a message'],
                     'contact_page.form_intro'   => ['textarea', 'Form intro', 'Get in touch with us using the enquiry form or the contact details beside it.'],
-                    'contact_page.image'        => ['image', 'Side image (optional)', '', 'Leave empty to use the built-in artwork.'],
+                    'contact_page.image'        => ['image', 'Side image (optional)', '/img/photos/contact-side.jpg', 'Leave empty to use the built-in artwork.'],
                     'contact_page.privacy_note' => ['textarea', 'Privacy note under the form', 'We are committed to protecting and respecting your privacy according to our Privacy Policy. From time to time we would like to contact you about our products and services that may be of interest.'],
                     'contact_page.consent_marketing' => ['text', 'Checkbox 1 (optional to tick)', 'I agree to receive other communication messages.'],
                     'contact_page.consent_data'      => ['text', 'Checkbox 2 (required)', 'I give my consent to store my data so you can reply to me.'],

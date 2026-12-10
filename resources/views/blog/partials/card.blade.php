@@ -1,6 +1,6 @@
 {{-- One post card. Vars: $p (Post), $eager (bool: above the fold → no lazy-load) --}}
 @php $im = $p->cardImage(); @endphp
-<a class="post-card" href="{{ $p->url }}">
+<a class="post-card reveal" href="{{ $p->url }}">
     <div class="im">
         <img src="{{ $im['src'] }}" alt="{{ $im['alt'] }}" width="{{ $im['w'] }}" height="{{ $im['h'] }}" @if(empty($eager)) loading="lazy" @endif decoding="async">
         @if($p->blogCategory)<span class="bx-chip">{{ $p->blogCategory->name }}</span>@endif

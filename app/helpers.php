@@ -59,6 +59,24 @@ if (! function_exists('img')) {
     }
 }
 
+if (! function_exists('service_icon')) {
+    /** Tabler icon name for a service: matched by what its slug mentions, else cycled by position. */
+    function service_icon(?string $slug, int $index = 0): string
+    {
+        $map = ['brand' => 'palette', 'identity' => 'palette', 'design' => 'brush', 'performance' => 'target-arrow', 'ads' => 'speakerphone',
+                'social' => 'speakerphone', 'content' => 'camera', 'creative' => 'camera', 'video' => 'camera', 'analytic' => 'chart-bar',
+                'data' => 'chart-bar', 'seo' => 'seo', 'web' => 'device-desktop', 'strategy' => 'compass', 'email' => 'send', 'growth' => 'trending-up'];
+        foreach ($map as $needle => $icon) {
+            if ($slug && str_contains($slug, $needle)) {
+                return $icon;
+            }
+        }
+        $fallback = ['compass', 'rocket', 'sparkles', 'chart-line', 'bolt', 'world'];
+
+        return $fallback[$index % count($fallback)];
+    }
+}
+
 if (! function_exists('lines')) {
     /** Split a textarea into rows; each row split by "|". */
     function lines(?string $text, int $parts = 1): array

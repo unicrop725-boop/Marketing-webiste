@@ -1,0 +1,44 @@
+Photos in this folder come from Unsplash (https://unsplash.com) and are used under the Unsplash License
+(free for commercial and personal use; attribution not required, but appreciated).
+Each file is a resized crop; the ID below is the Unsplash image it was made from:
+  https://images.unsplash.com/photo-<ID>
+
+team-amara.jpg  ->  photo-1507152832244-10d45c7eda57
+team-daniel.jpg  ->  photo-1507003211169-0a1dd7228f2d
+team-sofia.jpg  ->  photo-1508214751196-bcfd4ca60f91
+team-kofi.jpg  ->  photo-1463453091185-61582044d556
+team-mia.jpg  ->  photo-1548142813-c348350df52b
+team-jonas.jpg  ->  photo-1570295999919-56ceb5ecca61
+team-priya.jpg  ->  photo-1567532939604-b6b5b0db2604
+team-luca.jpg  ->  photo-1500648767791-00dcc994a43e
+card-insights.jpg  ->  photo-1460925895917-afdab827c52f
+card-about.jpg  ->  photo-1600880292203-757bb62b4baf
+card-services.jpg  ->  photo-1561070791-2526d30994b5
+trust-team.jpg  ->  photo-1531482615713-2afd69097998
+svc-brand-1.jpg  ->  photo-1561070791-2526d30994b5
+svc-brand-2.jpg  ->  photo-1533750349088-cd871a92f312
+svc-brand-3.jpg  ->  photo-1493612276216-ee3925520721
+svc-perf-1.jpg  ->  photo-1460925895917-afdab827c52f
+svc-perf-2.jpg  ->  photo-1611926653458-09294b3142bf
+svc-perf-3.jpg  ->  photo-1519389950473-47ba0277781c
+svc-creative-1.jpg  ->  photo-1572044162444-ad60f128bdea
+svc-creative-2.jpg  ->  photo-1432888498266-38ffec3eaf0a
+svc-creative-3.jpg  ->  photo-1558655146-9f40138edfeb
+svc-analytics-1.jpg  ->  photo-1531403009284-440f080d1e12
+svc-analytics-2.jpg  ->  photo-1517694712202-14dd9538aa97
+svc-analytics-3.jpg  ->  photo-1454165804606-c3d57bc86b40
+project-wild-morph.jpg  ->  photo-1618172193763-c511deb635ca
+project-flux.jpg  ->  photo-1499951360447-b19be8fe80f5
+project-chiptato.jpg  ->  photo-1586717791821-3f44a563fa4c
+project-liquid-flo.jpg  ->  photo-1557672172-298e090bd0f1
+blog-1.jpg  ->  photo-1522071820081-009f0129c71c
+blog-2.jpg  ->  photo-1516321318423-f06f85e504b3
+blog-3.jpg  ->  photo-1553877522-43269d4ea984
+blog-4.jpg  ->  photo-1498050108023-c5249f4df085
+blog-5.jpg  ->  photo-1455390582262-044cdead277a
+blog-6.jpg  ->  photo-1542744094-3a31f272c490
+blog-7.jpg  ->  photo-1488190211105-8b0e65b80b4e
+blog-8.jpg  ->  photo-1551288049-bebda4e38f71
+blog-9.jpg  ->  photo-1581291518633-83b4ebd1d83e
+studio-cover.jpg  ->  photo-1557804506-669a67965ba0
+contact-side.jpg  ->  photo-1590650153855-d9e808231d41

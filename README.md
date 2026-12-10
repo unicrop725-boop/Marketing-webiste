@@ -37,4 +37,6 @@ Uploads go to `public/uploads` (make sure it is writable on the server). Point t
 - `app/Http/Controllers/SiteController.php` – public pages · `Admin/` – admin controllers
 - `resources/views/site` and `layouts/site.blade.php` – public templates · `resources/views/admin` – admin UI
 - `public/css/site.css`, `public/js/site.js` – public styling/behaviour
-- `public/img/*.svg` – generated placeholder artwork; replace via admin uploads
+- `public/img/photos/` – Unsplash photos used for team, services, projects, blog and page images (sources in `SOURCES.txt`); replace via admin uploads
+- `resources/svg/tabler/` – Tabler Icons (MIT); use `<x-icon name="rocket" />` in Blade
+- `public/img/*.svg` – leftover placeholder artwork (the old defaults)

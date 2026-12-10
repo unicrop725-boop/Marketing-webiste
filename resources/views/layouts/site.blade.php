@@ -3,7 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    @php $siteName = cms('site.name'); @endphp
+    @php
+        $siteName = cms('site.name');
+        // footer / social labels (lower-case) → Tabler brand icon
+        $brandIcons = ['facebook' => 'brand-facebook', 'twitter' => 'brand-x', 'x' => 'brand-x', 'instagram' => 'brand-instagram', 'linkedin' => 'brand-linkedin',
+                       'youtube' => 'brand-youtube', 'whatsapp' => 'brand-whatsapp', 'telegram' => 'brand-telegram', 'tiktok' => 'brand-tiktok',
+                       'github' => 'brand-github', 'pinterest' => 'brand-pinterest'];
+    @endphp
     {{-- title, description, canonical, robots, Open Graph, Twitter, JSON-LD: all built by App\Services\Seo --}}
     @include('partials.seo-head', ['seo' => $seo])
     @if($fav = img(cms('site.favicon')))<link rel="icon" href="{{ $fav }}">@endif
@@ -15,7 +21,7 @@
     <style>
         :root{--accent:{{ cms('theme.accent') }};--dark:{{ cms('theme.dark') }};--hero-bg:{{ cms('theme.hero_bg') }}}
     </style>
-    <script>try{if(sessionStorage.getItem('pt')){document.documentElement.classList.add('pt-cover')}}catch(e){}</script>
+    <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-ready')},4000);try{if(sessionStorage.getItem('pt')){document.documentElement.classList.add('pt-cover')}}catch(e){}</script>
     {!! cms('site.head_code') !!}
 </head>
 <body class="@yield('body_class')">
@@ -62,7 +68,7 @@
             @if(cms('nav.cta_show') == '1')
                 <a class="btn-nav" href="{{ href(cms('nav.cta_url')) }}">
                     {{ cms('nav.cta_label') }}
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15.05 5A5 5 0 0 1 19 8.95M15.05 1A9 9 0 0 1 23 8.94m-1 7.98v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <x-icon name="phone-call" stroke="1.7" />
                 </a>
             @endif
         </div>
@@ -93,7 +99,7 @@
             <div class="eyebrow-s">{{ cms('footer.follow_label') }}</div>
             <ul>
                 @foreach($menuSocial as $m)
-                    <li><a href="{{ href($m->url) }}" @if($m->new_tab) target="_blank" rel="noopener" @endif>{{ $m->label }}</a></li>
+                    <li><a href="{{ href($m->url) }}" @if($m->new_tab) target="_blank" rel="noopener" @endif>@if(isset($brandIcons[strtolower(trim($m->label))]))<x-icon :name="$brandIcons[strtolower(trim($m->label))]" />@endif<span>{{ $m->label }}</span></a></li>
                 @endforeach
             </ul>
         </div>
@@ -104,7 +110,7 @@
             @endforeach
         </ul>
         <p class="foot-addr f-addr">{{ cms('contact.address') }}</p>
-        <a href="#nav" class="to-top f-top" aria-label="Back to top">
+        <a href="#nav" class="to-top f-top" aria-label="Back to top" data-no-transition>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5.5 10.5L12 4l6.5 6.5"/></svg>
         </a>
     </div>

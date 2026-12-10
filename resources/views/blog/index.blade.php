@@ -49,7 +49,7 @@
     @if($featured)
         @php $fi = $featured->cardImage(); @endphp
         <section class="bx-hero" aria-label="Featured">
-            <a class="bx-lead" href="{{ $featured->url }}">
+            <a class="bx-lead reveal" href="{{ $featured->url }}">
                 <img src="{{ $fi['src'] }}" alt="{{ $fi['alt'] }}" width="{{ $fi['w'] }}" height="{{ $fi['h'] }}" fetchpriority="high" decoding="async">
                 <div class="bx-lead-tx">
                     <span class="bx-chip">Latest{!! $featured->blogCategory ? ' · ' . e($featured->blogCategory->name) : '' !!}</span>
@@ -67,7 +67,7 @@
                 <h2 class="bx-label">More to read</h2>
                 @foreach($side as $sp)
                     @php $si = $sp->cardImage(); @endphp
-                    <a class="bx-mini" href="{{ $sp->url }}">
+                    <a class="bx-mini reveal" href="{{ $sp->url }}">
                         <span class="th"><img src="{{ $si['src'] }}" alt="{{ $si['alt'] }}" width="{{ $si['w'] }}" height="{{ $si['h'] }}" loading="lazy" decoding="async"></span>
                         <span class="tx">
                             @if($sp->blogCategory)<span class="cat">{{ $sp->blogCategory->name }}</span>@endif
